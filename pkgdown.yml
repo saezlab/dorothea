@@ -1,7 +1,7 @@
 pandoc: 3.1.1
-pkgdown: 2.0.7
+pkgdown: 2.0.9
 pkgdown_sha: ~
 articles:
   dorothea: dorothea.html
-last_built: 2024-02-24T12:15Z
+last_built: 2026-11-26T14:14Z
 

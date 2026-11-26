@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DoRothEA regulons. • dorothea</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
+<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
 <script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
@@ -153,9 +153,9 @@ in <a href="https://saezlab.github.io/decoupleR/" class="external-link">R</a> or
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
 <span><span class="co">#&gt;   source confidence target   mor</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> MYC    A          TERT    1   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> JUN    D          SMAD3   0.25</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> SMAD3  A          JUN     1   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> SMAD3  A          JUN     1   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> MYC    A          TERT    1   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> JUN    D          SMAD3   0.25</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> JUN    D          SMAD4   0.25</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> SMAD4  A          JUN     1   </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> RELA   D          FAS     0.25</span></span></code></pre></div>
@@ -237,16 +237,19 @@ keeps complexes or splits them into subunits, by default we recommend to
 keep complexes together.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">net</span> <span class="op">&lt;-</span> <span class="fu">decoupleR</span><span class="fu">::</span><span class="fu"><a href="https://saezlab.github.io/decoupleR/reference/get_collectri.html" class="external-link">get_collectri</a></span><span class="op">(</span>split_complexes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: 'OmnipathR::import_tf_mirna_interactions' is deprecated.</span></span>
+<span><span class="co">#&gt; Use 'tf_mirna' instead.</span></span>
+<span><span class="co">#&gt; See help("Deprecated")</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">net</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 3</span></span></span>
 <span><span class="co">#&gt;   source target   mor</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> MYC    TERT       1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> SPI1   BGLAP      1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> SMAD3  JUN        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> SMAD4  JUN        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> STAT5A IL2        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> STAT5B IL2        1</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> SMAD3  JUN        1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> MYC    TERT       1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> SPI1   BGLAP      1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> NR0B2  CASP1      1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> WT1    NR0B1      1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> SMAD4  JUN        1</span></span></code></pre></div>
 <p>We can observe the total number of genes per TF:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n_genes</span> <span class="op">&lt;-</span> <span class="va">net</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -306,7 +309,7 @@ are activators, TFs with most of their edges with positive
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.7.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.9.</p>
 </div>
 
       </footer>
