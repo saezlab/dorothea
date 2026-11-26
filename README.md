@@ -7,6 +7,11 @@
 ![GitHub](https://img.shields.io/github/license/saezlab/dorothea)
 <!-- badges: end -->
 
+> [!NOTE]
+> **DoRothEA is an approved [de.NBI](https://www.denbi.de/) service.**
+> Your feedback matters! Please help us improve by taking our
+> [short user survey](https://www.surveymonkey.de/r/denbi-service?sc=hd-hub&tool=dorothea).
+
 ## Overview
 DoRothEA is a gene regulatory network (GRN) containing signed transcription factor
 (TF) - target gene interactions. DoRothEA regulons, the collection of a TF and
